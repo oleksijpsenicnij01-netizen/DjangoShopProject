@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Інтернет-Магазин - Каталог</title>
+</head>
+<body>
+    <h1>Усі Товари в наявності</h1>
+
+    {% for product in products %}
+        <div style="border: 1px solid #0056b3; padding: 15px; margin-bottom: 20px;">
+            <h2>{{ product.name }}</h2>
+            <p>Категорія: {{ product.category.name }}</p>
+            <p>{{ product.description }}</p>
+            <h3>Ціна: {{ product.price }} грн</h3>
+        </div>
+    {% empty %}
+        <p>Наразі товарів у магазині немає.</p>
+    {% endfor %}
+
+</body>
+</html>
